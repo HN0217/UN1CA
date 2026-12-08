@@ -28,7 +28,13 @@ done
 unset WFD_FILE WFD_ELF_HEADER
 
 # Abort on an unknown donor instead of shipping a Smart View fix that skipped.
-source "$MODPATH/i08_marshal.sh" || return 1
+# shortcut: i08 is hand-assembled for the S928N libraries; S26 (S942*) differs, so skip
+# (Smart View metadata bridge missing) until it is ported
+if [[ "$SOURCE_FIRMWARE" == SM-S942* ]]; then
+    LOGW "WFD libraries of the S26 donor are not supported by i08_marshal, skipping"
+else
+    source "$MODPATH/i08_marshal.sh" || return 1
+fi
 
 # This ARM32 library is still used by other legacy media clients. Retain its
 # existing FORTIFY fix independently of the WFD executable's architecture.
@@ -45,5 +51,11 @@ if [ -f "$WORK_DIR/system/system/lib/libstagefright.so" ]; then
 fi
 
 # Apply explicitly so older Android releases keep their existing WFD behavior.
-APPLY_PATCH "system" "system/framework/services.jar" \
-    "$MODPATH/patches/0001-Recover-from-RemoteDisplay-listen-failure.patch" || return 1
+if [[ "$SOURCE_FIRMWARE" == SM-S942* ]]; then
+    # S26 services.jar moved the listen sites; anchor-based port of the same patch
+    DECODE_APK "system" "system/framework/services.jar" || return 1
+    EVAL "python3 \"$MODPATH/s26_wfd.py\" \"$APKTOOL_DIR/system/framework/services.jar\"" || return 1
+else
+    APPLY_PATCH "system" "system/framework/services.jar" \
+        "$MODPATH/patches/0001-Recover-from-RemoteDisplay-listen-failure.patch" || return 1
+fi

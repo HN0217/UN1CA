@@ -4,7 +4,15 @@ APK_PATH="system/preload/KernelSU/me.weishu.kernelsu-mesa==/base.apk"
 
 LOG "- Adding KernelSU Manager v3.3.1-57-geeb3bbf8 (32737) to preload apps"
 mkdir -p "$WORK_DIR/system/$(dirname "$APK_PATH")"
-DOWNLOAD_FILE "$KERNELSU_MANAGER_APK" "$WORK_DIR/system/$APK_PATH" || return 1
+# cache + retries: GitHub resets the connection now and then
+KSU_CACHE="$OUT_DIR/kernel-cache/$(basename "$KERNELSU_MANAGER_APK")"
+mkdir -p "$(dirname "$KSU_CACHE")"
+for _TRY in 1 2 3 4 5; do
+    [ -s "$KSU_CACHE" ] && break
+    DOWNLOAD_FILE "$KERNELSU_MANAGER_APK" "$KSU_CACHE.part" && mv "$KSU_CACHE.part" "$KSU_CACHE" || sleep 5
+done
+unzip -tq "$KSU_CACHE" &> /dev/null || { rm -f "$KSU_CACHE"; ABORT "Failed to download KernelSU Manager"; return 1; }
+cp -a "$KSU_CACHE" "$WORK_DIR/system/$APK_PATH" || return 1
 
 # Samsung Internet Browser
 # https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser

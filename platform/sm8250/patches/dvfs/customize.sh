@@ -1,18 +1,22 @@
 if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge 37 ]; then
+    # S26 (S942) SDHMS: same classes, obfuscated names shifted by one letter
+    _PF="smali/c4/c.smali"; _CH="smali/n5/i0.smali"; _TA="smali/e4/o0.smali"
+    [[ "$SOURCE_FIRMWARE" == SM-S942* ]] && { _PF="smali/d4/c.smali"; _CH="smali/o5/j0.smali"; _TA="smali/f4/o0.smali"; }
     SMALI_PATCH "system" "system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk" \
-        "smali/c4/c.smali" "replace" '<clinit>()V' 'SM8350' 'SM8250'
+        "$_PF" "replace" '<clinit>()V' 'SM8350' 'SM8250'
     SMALI_PATCH "system" "system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk" \
-        "smali/n5/i0.smali" "replace" '<clinit>()V' 'SM8350' 'SM8250'
+        "$_CH" "replace" '<clinit>()V' 'SM8350' 'SM8250'
     SMALI_PATCH "system" "system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk" \
-        "smali/e4/o0.smali" "replaceall" 'TABoostControllerSM8350_SYSFS' 'TABoostControllerSM8250_SYSFS'
+        "$_TA" "replaceall" 'TABoostControllerSM8350_SYSFS' 'TABoostControllerSM8250_SYSFS'
 
     # The donor's TABoost controller writes Sysfs IDs 0x301500, 0x301504
     # and 0x301507 on acquisition and release. None is registered by the
     # SM8250 vendor. Keep its DVFS locks and other boost handling intact.
     SMALI_PATCH "system" "system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk" \
-        "smali/e4/o0.smali" "null" 'r()V'
+        "$_TA" "null" 'r()V'
     SMALI_PATCH "system" "system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk" \
-        "smali/e4/o0.smali" "null" 'v()V'
+        "$_TA" "null" 'v()V'
+    unset _PF _CH _TA
 else
     SMALI_PATCH "system" "system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk" \
         "smali/r1/c.smali" "replace" '<clinit>()V' 'SM8350' 'SM8250'

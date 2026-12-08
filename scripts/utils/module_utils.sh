@@ -41,10 +41,29 @@ APPLY_PATCH()
         FILE="${FILE:1}"
     done
 
+    # S26 (SM-S942*) donor: prefer a patch ported to its code, kept next to the original in s26/
+    if [[ "$SOURCE_FIRMWARE" == SM-S942* ]] && [ -f "$(dirname "$PATCH")/s26/$(basename "$PATCH")" ]; then
+        PATCH="$(dirname "$PATCH")/s26/$(basename "$PATCH")"
+    fi
+
     DECODE_APK "$PARTITION" "$FILE" || return 1
 
     LOG "- Applying \"$(grep "^Subject:" "$PATCH" | sed "s/.*PATCH] //")\" to /$PARTITION/$FILE"
-    EVAL "LC_ALL=C git apply --directory=\"$APKTOOL_DIR/$PARTITION/${FILE//system\//}\" --verbose --unsafe-paths \"$PATCH\"" || return 1
+    # Source donor may keep a class in another smali_classesN dir than the patch expects
+    local RELOCATED_PATCH
+    RELOCATED_PATCH="$(mktemp)"
+    EVAL "python3 \"$SRC_DIR/scripts/utils/relocate_smali_patch.py\" \"$APKTOOL_DIR/$PARTITION/${FILE//system\//}\" \"$PATCH\" \"$RELOCATED_PATCH\"" || return 1
+    if [ -n "$UNICA_PATCH_SURVEY" ]; then
+        # survey build: record patches that don't fit the source donor, keep going
+        if ! LC_ALL=C git apply --check --directory="$APKTOOL_DIR/$PARTITION/${FILE//system\//}" --unsafe-paths "$RELOCATED_PATCH" &> /dev/null; then
+            echo "${PATCH//$SRC_DIR\//} -> /$PARTITION/$FILE" >> "$UNICA_PATCH_SURVEY"
+            LOG "\033[0;33m! survey: patch does not apply, skipped\033[0m"
+            rm -f "$RELOCATED_PATCH"
+            return 0
+        fi
+    fi
+    EVAL "LC_ALL=C git apply --directory=\"$APKTOOL_DIR/$PARTITION/${FILE//system\//}\" --verbose --unsafe-paths \"$RELOCATED_PATCH\"" || { rm -f "$RELOCATED_PATCH"; return 1; }
+    rm -f "$RELOCATED_PATCH"
 }
 
 # DECODE_APK <partition> <apk/jar>
@@ -255,3 +274,18 @@ SET_PROP_IF_DIFF()
     CURRENT="$(GET_PROP "$PARTITION" "$PROP")"
     [ -z "$CURRENT" ] || [ "$CURRENT" = "$EXPECTED" ] || SET_PROP "$PARTITION" "$PROP" "$EXPECTED"
 }
+
+# survey build (UNICA_PATCH_SURVEY set): record SMALI_PATCH/HEX_PATCH calls that don't fit the source donor, keep going
+if [ -n "$UNICA_PATCH_SURVEY" ]; then
+    for _FN in SMALI_PATCH HEX_PATCH; do
+        declare -F "_${_FN}_STRICT" > /dev/null && continue
+        eval "_${_FN}_STRICT()$(declare -f "$_FN" | tail -n +2)"
+        eval "$_FN() {
+            _${_FN}_STRICT \"\$@\" && return 0
+            echo \"$_FN \$* (\${BASH_SOURCE[1]//\$SRC_DIR\\//}:\${BASH_LINENO[0]})\" >> \"\$UNICA_PATCH_SURVEY\"
+            LOG \"\\033[0;33m! survey: $_FN does not apply, skipped\\033[0m\"
+            return 0
+        }"
+    done
+    unset _FN
+fi

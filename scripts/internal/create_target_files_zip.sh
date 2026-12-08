@@ -124,15 +124,19 @@ LOG_STEP_IN "- Building OS partitions"
 while IFS= read -r f; do
     PARTITION=$(basename "$f")
     IS_VALID_PARTITION_NAME "$PARTITION" || continue
+    FS_TYPE="$TARGET_OS_FILE_SYSTEM_TYPE"
+    if [[ "$PARTITION" == "system" ]] && [[ "${TARGET_SYSTEM_FILE_SYSTEM_TYPE:-none}" != "none" ]]; then
+        FS_TYPE="$TARGET_SYSTEM_FILE_SYSTEM_TYPE"
+    fi
 
     if $TARGET_USE_DYNAMIC_PARTITIONS; then
-        "$SRC_DIR/scripts/build_fs_image.sh" "$TARGET_OS_FILE_SYSTEM_TYPE" \
+        "$SRC_DIR/scripts/build_fs_image.sh" "$FS_TYPE" \
             -o "$TMP_DIR/$PARTITION.img" -m -S \
             "$WORK_DIR/$PARTITION" "$WORK_DIR/configs/file_context-$PARTITION" "$WORK_DIR/configs/fs_config-$PARTITION" || exit 1
     else
         _GET_PARTITION_SIZE "$PARTITION" > /dev/null || exit 1
 
-        "$SRC_DIR/scripts/build_fs_image.sh" "$TARGET_OS_FILE_SYSTEM_TYPE" \
+        "$SRC_DIR/scripts/build_fs_image.sh" "$FS_TYPE" \
             -o "$TMP_DIR/$PARTITION.img" -m -S -s "$(_GET_PARTITION_SIZE "$PARTITION")" \
             "$WORK_DIR/$PARTITION" "$WORK_DIR/configs/file_context-$PARTITION" "$WORK_DIR/configs/fs_config-$PARTITION" || exit 1
     fi

@@ -456,6 +456,22 @@ fi
 if [[ "$SOURCE_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS" != "$TARGET_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS" ]]; then
     SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS" "$TARGET_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS"
 
+    if [[ "$SOURCE_FIRMWARE" == SM-S942* ]]; then
+        # S26 sets AUTO_BRIGHTNESS_TYPE from a shared const register; set ours, then restore the register
+        LOG "- Setting PowerManagerUtil.AUTO_BRIGHTNESS_TYPE to $TARGET_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS (S26)"
+        DECODE_APK "system" "system/framework/services.jar" || return 1
+        EVAL "python3 - \"$APKTOOL_DIR/system/framework/services.jar\" \"$SOURCE_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS\" \"$TARGET_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS\" <<'EOF'
+import glob, re, sys
+d, src, dst = sys.argv[1:]
+f = glob.glob(d + '/smali*/com/android/server/power/PowerManagerUtil.smali')[0]; t = open(f).read()
+pat = re.compile(r'    const/4 (v\d+), 0x%x\n\n    sput-byte \1, Lcom/android/server/power/PowerManagerUtil;->AUTO_BRIGHTNESS_TYPE:B\n' % int(src))
+m = pat.findall(t)
+if len(m) != 1: sys.exit('AUTO_BRIGHTNESS_TYPE anchor hits: %d' % len(m))
+t = pat.sub(lambda x: x.group(0).replace('0x%x' % int(src), '0x%x' % int(dst)) + '\n    const/4 %s, 0x%x\n' % (x.group(1), int(src)), t)
+open(f, 'w').write(t)
+EOF" || return 1
+    fi
+
     SMALI_PATCH "system" "system/framework/services.jar" \
         "smali_classes2/com/android/server/power/PowerManagerUtil.smali" "replace" \
         "<clinit>()V" \

@@ -109,6 +109,9 @@ if ! grep -q "ENABLE_SINGLE_TAKE_LITE.*true" "$WORK_DIR/system/system/cameradata
             ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" \
                 "etc/singletake/SmartCrop/SmartCrop.tflite" 0 0 644 "u:object_r:vendor_configs_file:s0"
         fi
+    elif [ -f "$WORK_DIR/vendor/etc/singletake/SmartCrop/SmartCrop.tflite" ]; then
+        # S26 (S942*) vendor has no SmartCrop model; a platform/target module already supplied one
+        LOG "- SmartCrop model already provided in /vendor, keeping it"
     else
         # TODO handle this condition
         # shellcheck disable=SC2034

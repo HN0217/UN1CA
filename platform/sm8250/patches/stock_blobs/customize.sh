@@ -88,6 +88,8 @@ SOURCE_FIRMWARE_PATH="$(cut -d / -f 1 <<< "$SOURCE_FIRMWARE")_$(cut -d / -f 2 <<
 for ABI in $TUI_ABIS; do
     for VERSION in 1.0 1.1 1.2; do
         TUI_LIB="vendor.qti.hardware.trustedui@$VERSION.so"
+        # S26 vendor only ships the AIDL trustedui, and nothing in its system links the HIDL ones
+        [ -f "$FW_DIR/$SOURCE_FIRMWARE_PATH/vendor/$ABI/$TUI_LIB" ] || continue
         EVAL "cp -a \"$FW_DIR/$SOURCE_FIRMWARE_PATH/vendor/$ABI/$TUI_LIB\" \"$WORK_DIR/system/system/$ABI/$TUI_LIB\""
         SET_METADATA "system" "system/$ABI/$TUI_LIB" 0 0 644 "u:object_r:system_lib_file:s0"
     done

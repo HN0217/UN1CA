@@ -1,6 +1,5 @@
 system/app/HoneyBoard/HoneyBoard.apk
 system/app/SemanticSearchCore/SemanticSearchCore.apk
-system/app/SketchBook/SketchBook.apk
 system/app/VideoEditorLite_Dream_N/VideoEditorLite_Dream_N.apk
 system/app/VisionIntelligence3.7/VisionIntelligence3.7.apk
 system/app/VisionModel-Stub/VisionModel-Stub.apk
@@ -76,7 +75,6 @@ system/lib64/libmultisourceseparator.so
 system/lib64/libsbs.so
 system/lib64/libtensorflowlite_gpu_delegate.so
 system/lib64/libveframework.videoeditor.samsung.so
-system/preload/SBrowser/SBrowser.apk
 system/priv-app/AIOSKernelService/AIOSKernelService.apk
 system/priv-app/Bixby/Bixby.apk
 system/priv-app/BixbyInterpreter/BixbyInterpreter.apk

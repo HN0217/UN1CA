@@ -1,0 +1,16 @@
+Subject: [PATCH] Hide automatic lockdown notice in power menu
+
+diff --git a/smali_classes6/com/samsung/android/globalactions/presentation/view/GlobalActionsContentView.smali b/smali_classes6/com/samsung/android/globalactions/presentation/view/GlobalActionsContentView.smali
+index b5f45e6..5aa9ddd 100644
+--- a/smali_classes6/com/samsung/android/globalactions/presentation/view/GlobalActionsContentView.smali
++++ b/smali_classes6/com/samsung/android/globalactions/presentation/view/GlobalActionsContentView.smali
+@@ -733,7 +733,7 @@
+ 
+     const/16 v5, 0x8
+ 
+-    if-eqz v0, :cond_9
++    goto :cond_9
+ 
+     invoke-virtual {v1, v4}, Landroid/view/View;->setVisibility(I)V
+ 
+-- 

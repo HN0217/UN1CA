@@ -1,0 +1,4 @@
+id=zz_dexfit
+name=Framework dex fit
+author=daewoo
+description=Moves hooked classes out of a full framework.jar dex.

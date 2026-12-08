@@ -1,0 +1,4 @@
+id=ledcover
+name=LED View Cover service (N981N)
+author=daewoo
+description=Restores the stock N981N LED cover app missing from the S26 base.

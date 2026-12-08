@@ -19,6 +19,12 @@ fi
 if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge 37 ]; then
     SSRM_FEATURE_SMALI="smali/n5/i0.smali"
 fi
+if [[ "$SOURCE_FIRMWARE" == SM-S942* ]]; then
+    # S26 SDHMS: obfuscated names shifted by one letter
+    DVFS_FEATURE_SMALI="smali/d4/c.smali"
+    DVFS_PROPERTIES_SMALI="smali/l4/e.smali"
+    SSRM_FEATURE_SMALI="smali/o5/j0.smali"
+fi
 
 # SEC_PRODUCT_FEATURE_DVFSAPP_CONFIG_DVFS_POLICY_FILENAME
 if [[ "$SOURCE_DVFSAPP_CONFIG_DVFS_POLICY_FILENAME" != "$TARGET_DVFSAPP_CONFIG_DVFS_POLICY_FILENAME" ]]; then

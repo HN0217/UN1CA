@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000009012 Mon Sep 17 00:00:00 2001
+From: MinsOS <minsos@local>
+Subject: [PATCH] create work profiles without the Knox key attestation (One UI 9.5, S26 donor)
+
+9012 re-derived on the S942U1 UserManagerService: jump from :cond_32 (where both DRK branches
+meet) to :goto_2a, the label the success path reaches after AttestationUtils.deleteKey.
+---
+diff --git a/smali_classes2/com/android/server/pm/UserManagerService.smali b/smali_classes2/com/android/server/pm/UserManagerService.smali
+index 8ff255b..cd5cd4e 100644
+--- a/smali_classes2/com/android/server/pm/UserManagerService.smali
++++ b/smali_classes2/com/android/server/pm/UserManagerService.smali
+@@ -6792,6 +6792,12 @@
+     return-object p1
+ 
+     :cond_32
++    # MinsOS 9012 on the S26 UserManagerService: skip the Knox key attestation that gates an enterprise
++    # (work) profile; the A13 vendor keymint returns no certificate chain for it. :goto_2a is where the
++    # check continues when it passes (the goto after AttestationUtils.deleteKey). The :cond_39 edge already
++    # lands there skipping the whole check; v0/v2/v3/v5/v7/v12, the only registers the check writes, are
++    # each written again after :goto_2a before they are read.
++    goto/16 :goto_2a
+     :try_start_18
+     const-string v0, "KnoxTestKeyUMS"
+     :try_end_18

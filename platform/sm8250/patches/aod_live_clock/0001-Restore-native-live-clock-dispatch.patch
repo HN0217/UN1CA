@@ -29,7 +29,7 @@ image API. Leave the unused legacy info/needle entry points unchanged.
 +    iget-object v0, p0, Lcom/android/server/aod/AODManagerService$BinderService;->this$0:Lcom/android/server/aod/AODManagerService;
  
 -    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
-+    invoke-static {v0}, Lcom/android/server/aod/AODManagerService;->-$$Nest$mcheckSystemUidOrSystemUiUid(Lcom/android/server/aod/AODManagerService;)V
++    invoke-virtual {v0}, Lcom/android/server/aod/AODManagerService;->checkSystemUidOrSystemUiUid()V
  
 -    move-result-wide p1
 +    const/4 v2, -0x1
@@ -159,7 +159,7 @@ image API. Leave the unused legacy info/needle entry points unchanged.
 +    iget-object v0, p0, Lcom/android/server/aod/AODManagerService$BinderService;->this$0:Lcom/android/server/aod/AODManagerService;
  
 -    if-nez p3, :cond_0
-+    invoke-static {v0}, Lcom/android/server/aod/AODManagerService;->-$$Nest$mcheckSystemUidOrSystemUiUid(Lcom/android/server/aod/AODManagerService;)V
++    invoke-virtual {v0}, Lcom/android/server/aod/AODManagerService;->checkSystemUidOrSystemUiUid()V
  
 -    sget p0, Lcom/android/server/aod/AODManagerService;->DEBUG_TURNING_ON_DELAYED:I
 +    const/4 v2, -0x1

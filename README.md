@@ -1,108 +1,68 @@
-<h1 align="center">
-  <img loading="lazy" src="readme-res/banner.png"/>
-</h1>
-<p align="center">
-  <a href="https://github.com/salvogiangri/UN1CA/blob/sixteen/LICENSE"><img loading="lazy" src="https://img.shields.io/github/license/salvogiangri/UN1CA?style=for-the-badge&logo=github"/></a>
-  <a href="https://github.com/salvogiangri/UN1CA/commits/sixteen"><img loading="lazy" src="https://img.shields.io/github/last-commit/salvogiangri/UN1CA/sixteen?style=for-the-badge"/></a>
-  <a href="https://github.com/salvogiangri/UN1CA/stargazers"><img loading="lazy" src="https://img.shields.io/github/stars/salvogiangri/UN1CA?style=for-the-badge"/></a>
-  <a href="https://github.com/salvogiangri/UN1CA/actions/workflows/ci.yml"><img loading="lazy" src="https://img.shields.io/github/actions/workflow/status/salvogiangri/UN1CA/ci.yml?style=for-the-badge"/></a>
-  <a href="https://crowdin.com/project/UN1CA"><img loading="lazy" src="https://img.shields.io/badge/Crowdin-263238?style=for-the-badge&logo=crowdin"/></a>
-</p>
-<p align="center">UN1CA <i>(/ˈu.ni.ka/)</i> is a work-in-progress custom firmware for Samsung Galaxy devices.</p>
+<h1 align="center">DAEWOO ROM for Galaxy Note20 5G (c1q)</h1>
 
 <p align="center">
-  <a href="https://github.com/salvogiangri/UN1CA/discussions">🚀 Discussions</a>
+  <a href="LICENSE"><img loading="lazy" src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge"/></a>
+</p>
+<p align="center">갤럭시 노트20 5G (SM-N981N, c1q) 용 커스텀 펌웨어. <b>고라니 UN1CA</b> 빌드 시스템 기반.</p>
+
+<p align="center">
+  <a href="CHANGELOG_c1q.md">📝 변경 기록</a>
   •
-  <a href="https://t.me/unicarom">💬 Telegram</a>
+  <a href="target/c1q/PORTING_NOTES.md">🛠 포팅 작업 기록</a>
 </p>
 
-# What is UN1CA?
-UN1CA is a work-in-progress custom firmware for Samsung Galaxy devices, designed to provide a refined, optimized and more rich One UI experience.
-It is based on the latest and greatest iteration of Samsung's UX and it integrates numerous improvements, optimizations and exclusive features.
+# DAEWOO ROM 은?
+노트20 5G 에 최신 One UI(갤럭시 S26 펌웨어, 안드로이드 17)를 올리는 포팅 롬이에요.
 
-The UN1CA build system automatically builds the required tools, downloads and extracts firmware components, applies the required patches and generates a flashable zip for the target device.
+[고라니 UN1CA](https://github.com/GoRhanHee-World/UN1CA) (`seventeen` 브랜치) 를 그대로 가져와 노트20 5G 용 타깃(`target/c1q`)과 패치를 더했어요.
+UN1CA 빌드 시스템이 펌웨어를 받아 풀고, 패치를 적용하고, TWRP 로 설치할 zip 을 만들어 줘요.
 
-The goal is to deliver a fast, smooth and modern UX while offering additional tools, modifications and system‑level enhancements tailored for power users.
+# 기능
+### 기본
+- 갤럭시 S26 펌웨어 기반 (안드로이드 17)
+- EROFS 사용 (system·vendor·product·odm·prism·optics 전부)
+- 고라니 UN1CA 의 기능 전부 포함
 
-Any form of contribution, suggestions, bug report or feature request for the project will be welcome.
+### 노트20 5G 전용 수정
+- **얼굴 인식:** S26 프레임워크와 노트20 얼굴 HAL(HIDL) 연결 — 등록·잠금해제·미리보기
+- **S펜:** 에어커맨드 연결 유지, 에어액션 연결
+- **카메라:** 듀얼 레코딩, 음식 모드, 슈퍼 스테디, 야간 촬영 꺼짐 수정
+- **갤러리·동영상 편집:** S26 순정 라이브러리로 맞춤
+- **녹스가드:** 노트20 에 없는 KG 3.0 서비스 때문에 생기던 기기 잠금(8135) 방지
+- **화면:** 60Hz 전용 기기에 맞게 "부드러운 모션" 메뉴 숨김
+- **통신:** 국내 3사 VoLTE 기본 설정
+- **기타:** 부팅 경고창·베타 공지·서비스 공급자 업데이트 반복 제거, 효과음 크기 조정 등
 
-# Features
-### Core features:
-- Based on the latest stable Galaxy S22 firmware
-- EROFS powered
-- Galaxy S25 wallpapers/sounds included
-- Galaxy AI support
-  - Audio eraser
-  - Browsing assist
-  - Call assist
-  - Drawing assist
-  - Interpreter
-  - Note assist
-  - Now brief
-  - Photo assist
-  - Semantic search
-  - Transcript assist
-  - Writing assist
-- High end animations
-- Native/live blur support
-- AOD clock transition support
-- Adaptive color tone support
-- Adaptive refresh rate support
-- Extra brightness support
-- Picture remaster support
-- Object, shadow and reflection eraser support
-- Image clipper support
-- Multi user support
-- Samsung DeX support*
-- Camera privacy toggle support
-- Debloated from useless system services/additional apps
-- Dual Messenger available for all apps
-- Custom FlipFont fonts support
-- Outdoor mode support
-- Auto PIN confirm with 4 digits
-- [BluetoothLibraryPatcher](https://github.com/3arthur6/BluetoothLibraryPatcher) integrated
-- [KnoxPatch](https://github.com/salvogiangri/KnoxPatch) integrated
-- Extra CSC features enabled (Call recording, Hiya, Network speed in status bar, AltZLife)
+자세한 내용과 원인 분석은 [포팅 작업 기록](target/c1q/PORTING_NOTES.md)에 있어요.
 
-\* DeX via HDMI not available for devices without USB-C DP support
+# 빌드
+고라니 UN1CA 와 같아요.
+```bash
+source buildenv.sh c1q
+run_cmd make_rom
+```
 
-### UN1CA-exclusive features:
-- Integrated OTA updates app
-- Native/live blur toggle
-- One UI Home animations option
-- Vulkan renderer toggle
-- Key attestation spoof ([TrickyStore](https://github.com/5ec1cff/TrickyStore)) options*
-- Play Integrity Fix integrated
-- Ability to hide installed apps ([Hide My Applist](https://github.com/Dr-TSNG/Hide-My-Applist))
-- Ability to hide developer options
-- Allow app downgrade toggle
-- Allow installing apps with old targetSdk toggle
-- Allow secure screenshot toggle
-- Screenshot/screen recording detection toggle
-- Unlimited backup storage on Google Photos
-- Games FPS unlock toggle
+# 소스 코드
+- 롬 빌드 스크립트·패치: 이 저장소 (`c1q` 브랜치)
+- 커널: 준비 중 (따로 공개 예정)
 
-\* Requires a valid keybox
+# 감사
+- [GoRhanHee-World/UN1CA](https://github.com/GoRhanHee-World/UN1CA) (고라니 UN1CA) — 이 롬의 기반
+- [salvogiangri/UN1CA](https://github.com/salvogiangri/UN1CA) — 원본 UN1CA
+- [ArtisanROM](https://github.com/Andy2660/ArtisanROM) — 저장소 구성 참고
 
-# Licensing
-This project is licensed under the terms of the [GNU General Public License v3.0](LICENSE). External dependencies might be distributed under a different license, such as:
-- [android-tools](https://github.com/nmeum/android-tools), licensed under the [Apache License 2.0](https://github.com/nmeum/android-tools/blob/master/LICENSE)
-- [apktool](https://github.com/iBotPeaches/Apktool), licensed under the [Apache License 2.0](https://github.com/iBotPeaches/Apktool/blob/master/LICENSE.md)
-- [erofs-utils](https://github.com/sekaiacg/erofs-utils/), dual license ([GPL-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/GPL-2.0), [Apache-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/Apache-2.0))
-- [img2sdat](https://github.com/xpirt/img2sdat), licensed under the [MIT License](https://github.com/xpirt/img2sdat/blob/master/LICENSE)
-- [platform_build](https://android.googlesource.com/platform/build/) (ext4_utils, f2fs_utils, signapk), licensed under the [Apache License 2.0](https://source.android.com/docs/setup/about/licenses)
+# 라이선스
+이 프로젝트는 [GNU General Public License v3.0](LICENSE) 을 따라요. 외부 도구는 각자의 라이선스를 따라요.
+- [android-tools](https://github.com/nmeum/android-tools) — [Apache License 2.0](https://github.com/nmeum/android-tools/blob/master/LICENSE)
+- [apktool](https://github.com/iBotPeaches/Apktool) — [Apache License 2.0](https://github.com/iBotPeaches/Apktool/blob/master/LICENSE.md)
+- [erofs-utils](https://github.com/sekaiacg/erofs-utils/) — GPL-2.0 / Apache-2.0 이중 라이선스
+- [img2sdat](https://github.com/xpirt/img2sdat) — [MIT License](https://github.com/xpirt/img2sdat/blob/master/LICENSE)
+- [platform_build](https://android.googlesource.com/platform/build/) (ext4_utils, f2fs_utils, signapk) — [Apache License 2.0](https://source.android.com/docs/setup/about/licenses)
 
-# Contributors
-<a href="https://github.com/salvogiangri/UN1CA/graphs/contributors"><img loading="lazy" src="https://contrib.rocks/image?repo=salvogiangri/UN1CA"/></a>
+삼성 펌웨어 파일은 이 저장소에 들어 있지 않아요. 빌드할 때 삼성 서버에서 직접 받아요.
 
-# Credits
-A special thanks goes to the following for their invaluable contributions in no particular order:
-- **[ShaDisNX255](https://github.com/ShaDisNX255)** for his help, time and for his [NcX ROM](https://github.com/ShaDisNX255/NcX_Stock) which inspired this project
-- **[DavidArsene](https://github.com/DavidArsene)** for his help and time
-- **[paulowesll](https://github.com/paulowesll)** for his help and support
-- **[Simon1511](https://github.com/Simon1511)** for his support and some of the device-specific patches
-- **[ananjaser1211](https://github.com/ananjaser1211)** for troubleshooting and his time
-- **[Fede2782](https://github.com/Fede2782)** for his contributions and help with Exynos/MTK support
-- **[iDrinkCoffee](https://github.com/iDrinkCoffee-TG)** and **[RisenID](https://github.com/RisenID)** for their support
-- **[LineageOS Team](https://www.lineageos.org/)** for their original [OTA updater implementation](https://github.com/LineageOS/android_packages_apps_Updater)
-- *All the UN1CA project forks, contributors, testers and users ❤️*
+# 주의
+```
+보증이 사라져요. 기기가 벽돌이 되거나 데이터가 날아가도 책임지지 않아요.
+설치 전에 꼭 백업하고, 무엇을 하는지 알고 하세요.
+```

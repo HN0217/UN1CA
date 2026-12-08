@@ -139,7 +139,8 @@ elif [ ! -d "$1" ]; then
 fi
 
 while IFS= read -r f; do
-    APPLY_MODULE "$f"
+    # </dev/null: a module command reading stdin would eat the remaining module list
+    APPLY_MODULE "$f" < /dev/null
 done < <(find "$1" -mindepth 1 -maxdepth 1 -type d | LC_ALL=C sort)
 
 exit 0

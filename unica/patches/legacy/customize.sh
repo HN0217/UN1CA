@@ -509,6 +509,25 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
             'configCodec(Lcom/samsung/android/sum/core/message/Message;)V' \
             'const v4, 0x7f420888' \
             'const v4, 0x7f000789'
+        if [[ "$SOURCE_FIRMWARE" == SM-S942* ]]; then
+            # S26 moved sum to com/samsung/vcore and split MotionPhoto's transcoder; same encoder color format fix
+            SMALI_PATCH "system" "system/app/MotionPhoto/MotionPhoto.apk" \
+                "smali/com/samsung/vcore/sum/core/filter/EncoderFilter.smali" "replace" \
+                'configCodec(Lcom/samsung/vcore/sum/core/message/Message;)V' \
+                'const v4, 0x7f420888' 'const v4, 0x7f000789'
+            SMALI_PATCH "system" "system/app/MotionPhoto/MotionPhoto.apk" \
+                "smali/com/samsung/android/motionphoto/utils/v2/video/transcoding/VideoTrackTranscoder.smali" "replace" \
+                'getVideoEncodingFormat(Lcom/samsung/android/motionphoto/utils/v2/video/VideoTranscodingTask;)Landroid/media/MediaFormat;' \
+                'const v1, 0x7f420888' 'const v1, 0x7f000789'
+            SMALI_PATCH "system" "system/app/MotionPhoto/MotionPhoto.apk" \
+                "smali/com/samsung/android/motionphoto/utils/v2/video/transition/renderer/TransitionEncoder.smali" "replace" \
+                'createEncoder()Landroid/media/MediaCodec;' \
+                'const v2, 0x7f420888' 'const v2, 0x7f000789'
+            SMALI_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+                "smali_classes4/com/samsung/vcore/sum/core/filter/EncoderFilter.smali" "replace" \
+                'configCodec(Lcom/samsung/vcore/sum/core/message/Message;)V' \
+                'const v4, 0x7f420888' 'const v4, 0x7f000789'
+        fi
         # S23 One UI 9 ARM32 library installed by the compatibility snapshot.
         if xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -F "002847d102205390" > /dev/null; then
             HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \

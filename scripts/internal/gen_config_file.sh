@@ -203,6 +203,10 @@ fi
 #     Defaults to "erofs".
 #     Using a different value than stock will require patching the device fstab file in vendor and kernel ramdisk.
 #
+#   TARGET_SYSTEM_FILE_SYSTEM_TYPE
+#     Optional file system for the system partition only (e.g. "ext4" while the rest stays erofs).
+#     Defaults to "none", meaning TARGET_OS_FILE_SYSTEM_TYPE.
+#
 #   TARGET_OS_BUILD_SYSTEM_EXT_PARTITION
 #     If set to true, system_ext partition will be built.
 #
@@ -525,6 +529,7 @@ fi
     fi
     GET_BUILD_VAR "TARGET_OS_SINGLE_SYSTEM_IMAGE"
     GET_BUILD_VAR "TARGET_OS_FILE_SYSTEM_TYPE" "erofs"
+    GET_BUILD_VAR "TARGET_SYSTEM_FILE_SYSTEM_TYPE" "none"
     GET_BUILD_VAR "TARGET_OS_BUILD_SYSTEM_EXT_PARTITION"
     GET_BUILD_VAR "SOURCE_AUDIO_CONFIG_RECORDALIVE_LIB_VERSION" "none"
     GET_BUILD_VAR "TARGET_AUDIO_CONFIG_RECORDALIVE_LIB_VERSION" "none"
