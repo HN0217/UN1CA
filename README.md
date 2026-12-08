@@ -39,7 +39,7 @@ run_cmd make_rom
 - [ArtisanROM](https://github.com/Andy2660/ArtisanROM) — Repository
 - [ssch71/not_samsung.sm8250-4.19](https://github.com/ssch71/not_samsung.sm8250-4.19) — kernel based
 - [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) — root
-# 라이선스
+# LICENSE
 this project is lincensed under the  [GNU General Public License v3.0](LICENSE)
 - [android-tools](https://github.com/nmeum/android-tools) — [Apache License 2.0](https://github.com/nmeum/android-tools/blob/master/LICENSE)
 - [apktool](https://github.com/iBotPeaches/Apktool) — [Apache License 2.0](https://github.com/iBotPeaches/Apktool/blob/master/LICENSE.md)
@@ -49,8 +49,7 @@ this project is lincensed under the  [GNU General Public License v3.0](LICENSE)
 
 
 
-# 주의
+# CAUTION!!!
 ```
-보증이 사라져요. 기기가 벽돌이 되거나 데이터가 날아가도 책임지지 않아요.
-설치 전에 꼭 백업하고, 무엇을 하는지 알고 하세요.
+Samsung's warranty is expiring. Please check what you are doing.
 ```
