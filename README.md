@@ -44,12 +44,15 @@ run_cmd make_rom
 
 # 소스 코드
 - 롬 빌드 스크립트·패치: 이 저장소 (`c1q` 브랜치)
-- 커널: 준비 중 (따로 공개 예정)
+- 커널: [HN0217/not_samsung.sm8250-4.19](https://github.com/HN0217/not_samsung.sm8250-4.19/tree/c1q) (`c1q` 브랜치, 빌드: `./build_c1q.sh`)
+- KernelSU-Next: [HN0217/KernelSU-Next](https://github.com/HN0217/KernelSU-Next/tree/c1q) (`c1q` 브랜치, 커널의 하위 모듈)
 
 # 감사
 - [GoRhanHee-World/UN1CA](https://github.com/GoRhanHee-World/UN1CA) (고라니 UN1CA) — 이 롬의 기반
 - [salvogiangri/UN1CA](https://github.com/salvogiangri/UN1CA) — 원본 UN1CA
 - [ArtisanROM](https://github.com/Andy2660/ArtisanROM) — 저장소 구성 참고
+- [ssch71/not_samsung.sm8250-4.19](https://github.com/ssch71/not_samsung.sm8250-4.19) — 커널 기반
+- [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) — 루팅
 
 # 라이선스
 이 프로젝트는 [GNU General Public License v3.0](LICENSE) 을 따라요. 외부 도구는 각자의 라이선스를 따라요.
