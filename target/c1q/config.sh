@@ -16,8 +16,6 @@ TARGET_INCLUDE_PATCHED_VBMETA="false"
 TARGET_DISABLE_AVB_SIGNING="true"
 TARGET_OS_SINGLE_SYSTEM_IMAGE="qssi"
 TARGET_OS_FILE_SYSTEM_TYPE="erofs"
-# system alone as ext4 (editable in recovery); vendor/product/odm stay erofs to fit the 10.8GB super
-TARGET_SYSTEM_FILE_SYSTEM_TYPE="ext4"
 TARGET_OS_BUILD_SYSTEM_EXT_PARTITION="false"
 TARGET_SUPER_GROUP_NAME="qti_dynamic_partitions"
 TARGET_OS_BOOT_DEVICE_PATH="/dev/block/bootdevice/by-name"
