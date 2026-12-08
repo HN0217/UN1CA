@@ -1,4 +1,4 @@
-<h1 align="center">HAIM ROM for Galaxy Note20 5G (c1q)</h1>
+<h1 align="center">HAIN ROM for Galaxy Note20 5G (c1q)</h1>
 
 <p align="center">
   <a href="LICENSE"><img loading="lazy" src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge"/></a>
