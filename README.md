@@ -28,9 +28,10 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 
 # Features
 ### Core features:
-- Based on the latest stable Galaxy S22 firmware
+- Based on the latest stable Galaxy S26 firmware
 - EROFS powered
-- Galaxy S25 wallpapers/sounds included
+- Galaxy ZFold8 Unltra sounds included
+- Galaxy Note 20 Wallpaper
 - Galaxy AI support
   - Audio eraser
   - Browsing assist
